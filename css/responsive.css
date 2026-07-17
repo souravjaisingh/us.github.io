@@ -1,0 +1,105 @@
+@media (max-width:1024px){
+	.desk{padding:1rem}
+
+	.book{
+		width:min(98vw,860px);
+		aspect-ratio:4 / 3;
+	}
+
+	.page-sheet{
+		inset:.8rem .8rem 4.7rem;
+		padding:.9rem;
+		gap:.9rem;
+	}
+
+	.journal p,
+	.letter p{font-size:1.2rem}
+}
+
+@media (max-width:820px){
+	.book{
+		width:min(98vw,680px);
+		height:min(90vh,950px);
+		aspect-ratio:auto;
+	}
+
+	.book-pages{padding:.6rem;overflow:hidden}
+
+	.page-sheet{
+		inset:.6rem .6rem 4.5rem;
+		grid-template-columns:1fr;
+		overflow:auto;
+		-webkit-overflow-scrolling:touch;
+		align-content:start;
+	}
+
+	.page-left,
+	.page-right{
+		overflow:visible;
+		height:auto;
+	}
+
+	.journal{max-height:none;overflow:visible;padding-right:0}
+
+	.page-left,
+	.page-right{padding:.75rem}
+
+	.cover h1{font-size:clamp(1.8rem,9vw,3rem)}
+	.cover-line{font-size:1.2rem}
+
+	.book-controls{
+		padding:.35rem .45rem;
+		gap:.4rem;
+	}
+
+	.primary-btn,
+	.secondary-btn,
+	.next-btn{padding:.62rem .95rem;font-size:.92rem}
+
+	#pageIndicator{font-size:.76rem}
+}
+
+@media (max-width:480px){
+	.desk{padding:.55rem}
+
+	.book{
+		width:100%;
+		height:min(94vh,820px);
+		border-radius:14px;
+	}
+
+	.cover,
+	.book-pages{border-radius:14px}
+
+	.page-sheet{
+		border-radius:8px;
+		inset:.45rem .45rem 4.8rem;
+		padding:.62rem;
+		overscroll-behavior:contain;
+	}
+
+	.journal{max-height:none;overflow:visible}
+
+	.page-left,
+	.page-right{overflow:visible}
+
+	.postcard,
+	.ticket,
+	.cafe-bill,
+	.boarding-note{font-size:.82rem}
+
+	.journal h2{font-size:1.5rem}
+	.journal p,
+	.letter p{font-size:1.08rem;line-height:1.45}
+
+	.music-btn{
+		right:.55rem;
+		bottom:.55rem;
+		padding:.58rem .82rem;
+		font-size:.76rem;
+	}
+}
+
+@media (min-width:1280px){
+	.book{width:min(88vw,1060px)}
+}
