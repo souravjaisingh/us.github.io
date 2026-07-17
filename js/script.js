@@ -9,6 +9,7 @@ const pageIndicator = document.getElementById('pageIndicator');
 const envelope = document.getElementById('envelope');
 const letter = document.getElementById('letter');
 const musicBtn = document.getElementById('musicBtn');
+const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
 let currentPage = 0;
 let audioState = {
@@ -35,13 +36,19 @@ function updatePageUI() {
 function openBook() {
 	if (!book.classList.contains('book--closed')) return;
 
+	// Render pages immediately on open to prevent mobile blank paints before first scroll.
+	bookPages.classList.remove('hidden');
+	void book.offsetHeight;
+
 	book.classList.remove('book--closed');
 	book.classList.add('book--opening');
+	if (isTouchDevice) {
+		document.body.classList.add('touch-device');
+	}
 
 	setTimeout(() => {
 		book.classList.remove('book--opening');
 		book.classList.add('book--open');
-		bookPages.classList.remove('hidden');
 		updatePageUI();
 	}, 1050);
 }
@@ -49,6 +56,11 @@ function openBook() {
 function gotoNextPage() {
 	if (currentPage >= pages.length - 1) return;
 	playRustle();
+	if (isTouchDevice) {
+		currentPage += 1;
+		updatePageUI();
+		return;
+	}
 
 	const current = pages[currentPage];
 	const next = pages[currentPage + 1];
@@ -66,6 +78,11 @@ function gotoNextPage() {
 function gotoPrevPage() {
 	if (currentPage <= 0) return;
 	playRustle();
+	if (isTouchDevice) {
+		currentPage -= 1;
+		updatePageUI();
+		return;
+	}
 
 	const current = pages[currentPage];
 	const previous = pages[currentPage - 1];
