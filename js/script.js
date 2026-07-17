@@ -10,6 +10,8 @@ const envelope = document.getElementById('envelope');
 const letter = document.getElementById('letter');
 const musicBtn = document.getElementById('musicBtn');
 const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const useLiteMotion = isTouchDevice || isIOS;
 
 let currentPage = 0;
 let audioState = {
@@ -23,6 +25,10 @@ let audioState = {
 	rustleBuffer: null
 };
 
+if (useLiteMotion) {
+	document.body.classList.add('touch-device');
+}
+
 function updatePageUI() {
 	pages.forEach((page, index) => {
 		page.classList.toggle('is-active', index === currentPage);
@@ -35,6 +41,20 @@ function updatePageUI() {
 
 function openBook() {
 	if (!book.classList.contains('book--closed')) return;
+	if (useLiteMotion) {
+		bookPages.classList.remove('hidden');
+		book.classList.remove('book--closed', 'book--opening');
+		book.classList.add('book--open');
+		const cover = document.getElementById('cover');
+		if (cover) {
+			cover.classList.add('cover-fade-out');
+			setTimeout(() => {
+				cover.style.display = 'none';
+			}, 280);
+		}
+		updatePageUI();
+		return;
+	}
 
 	// Render pages immediately on open to prevent mobile blank paints before first scroll.
 	bookPages.classList.remove('hidden');
@@ -42,7 +62,7 @@ function openBook() {
 
 	book.classList.remove('book--closed');
 	book.classList.add('book--opening');
-	if (isTouchDevice) {
+	if (useLiteMotion) {
 		document.body.classList.add('touch-device');
 	}
 
@@ -56,9 +76,8 @@ function openBook() {
 function gotoNextPage() {
 	if (currentPage >= pages.length - 1) return;
 	playRustle();
-	if (isTouchDevice) {
-		currentPage += 1;
-		updatePageUI();
+	if (useLiteMotion) {
+		touchSwitchPage(currentPage + 1, 'next');
 		return;
 	}
 
@@ -78,9 +97,8 @@ function gotoNextPage() {
 function gotoPrevPage() {
 	if (currentPage <= 0) return;
 	playRustle();
-	if (isTouchDevice) {
-		currentPage -= 1;
-		updatePageUI();
+	if (useLiteMotion) {
+		touchSwitchPage(currentPage - 1, 'prev');
 		return;
 	}
 
@@ -95,6 +113,25 @@ function gotoPrevPage() {
 		currentPage -= 1;
 		updatePageUI();
 	}, 800);
+}
+
+function touchSwitchPage(targetPage, direction) {
+	if (targetPage < 0 || targetPage >= pages.length || targetPage === currentPage) return;
+
+	const current = pages[currentPage];
+	const target = pages[targetPage];
+	const exitClass = direction === 'next' ? 'touch-exit-left' : 'touch-exit-right';
+	const enterClass = direction === 'next' ? 'touch-enter-right' : 'touch-enter-left';
+
+	target.classList.add('is-active', 'touch-enter', enterClass);
+	current.classList.add('touch-exit', exitClass);
+
+	setTimeout(() => {
+		current.classList.remove('is-active', 'touch-exit', 'touch-exit-left', 'touch-exit-right');
+		target.classList.remove('touch-enter', 'touch-enter-left', 'touch-enter-right');
+		currentPage = targetPage;
+		updatePageUI();
+	}, 260);
 }
 
 function revealLetter() {

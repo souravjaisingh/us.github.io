@@ -2,6 +2,10 @@
 	animation:coverOpen 1.2s cubic-bezier(.2,.8,.2,1) forwards;
 }
 
+.cover.cover-fade-out{
+	animation:coverFadeOut .28s ease forwards;
+}
+
 .book.book--open .cover{
 	transform:rotateY(-170deg);
 	opacity:0;
@@ -18,6 +22,18 @@
 	z-index:8;
 }
 
+.page-sheet.touch-enter{
+	opacity:1;
+	pointer-events:auto;
+	z-index:9;
+	animation:touchFadeIn .26s ease forwards;
+}
+
+.page-sheet.touch-exit{
+	z-index:8;
+	animation:touchFadeOut .26s ease forwards;
+}
+
 .envelope.is-open .flap{
 	animation:openFlap .65s ease forwards;
 }
@@ -32,7 +48,6 @@
 .page-sheet{
 	-webkit-backface-visibility:hidden;
 	backface-visibility:hidden;
-	transform:translateZ(0);
 }
 
 .page-sheet{
@@ -55,6 +70,24 @@ body.touch-device .page-sheet.turn-backward{
 	animation:none;
 }
 
+body.touch-device .desk{perspective:none}
+
+body.touch-device .book,
+body.touch-device .cover,
+body.touch-device .page-sheet,
+body.touch-device .music-btn,
+body.touch-device .primary-btn,
+body.touch-device .secondary-btn,
+body.touch-device .next-btn{
+	transform:none !important;
+	-webkit-transform:none !important;
+}
+
+body.touch-device .page-sheet{
+	will-change:opacity;
+	transition:opacity .2s ease;
+}
+
 @keyframes coverOpen{
 	0%{transform:rotateY(0);opacity:1}
 	70%{opacity:1}
@@ -62,6 +95,21 @@ body.touch-device .page-sheet.turn-backward{
 }
 
 @keyframes coverOpenTouch{
+	0%{opacity:1}
+	100%{opacity:0}
+}
+
+@keyframes coverFadeOut{
+	0%{opacity:1}
+	100%{opacity:0}
+}
+
+@keyframes touchFadeIn{
+	0%{opacity:0}
+	100%{opacity:1}
+}
+
+@keyframes touchFadeOut{
 	0%{opacity:1}
 	100%{opacity:0}
 }
