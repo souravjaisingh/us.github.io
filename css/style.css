@@ -138,11 +138,14 @@ body{
 .page-left,
 .page-right{
 	position:relative;
+	display:flex;
+	flex-direction:column;
 	background:rgba(255,255,255,.18);
 	border-radius:8px;
 	padding:1rem;
-	overflow:hidden;
+	overflow:auto;
 	min-height:0;
+	-webkit-overflow-scrolling:touch;
 }
 
 .paper{
@@ -199,6 +202,57 @@ body{
 	transform:rotate(-7deg);
 }
 
+.doodles{
+	position:relative;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	gap:1.5rem;
+	height:100%;
+	padding:1rem;
+}
+
+.doodle-heart{
+	font-size:3.5rem;
+	animation:float 3s ease-in-out infinite;
+}
+
+.doodle-heart-small{
+	font-size:1.8rem;
+	animation:float 4s ease-in-out infinite;
+}
+
+.doodle-text{
+	font-family:"Caveat",cursive;
+	font-size:2rem;
+	color:var(--accent);
+	font-weight:700;
+	letter-spacing:.1em;
+}
+
+.doodle-text-small{
+	font-family:"Caveat",cursive;
+	font-size:1.5rem;
+	color:var(--paper-ink);
+	font-weight:600;
+}
+
+.doodle-star{
+	font-size:1.5rem;
+	animation:spin 8s linear infinite;
+}
+
+@keyframes float{
+	0%, 100%{transform:translateY(0)}
+	50%{transform:translateY(-8px)}
+}
+
+@keyframes spin{
+	0%{transform:rotate(0deg)}
+	100%{transform:rotate(360deg)}
+}
+
 .tape{
 	position:absolute;
 	width:110px;
@@ -220,12 +274,15 @@ body{
 }
 
 .polaroid figcaption{
-	margin-top:.7rem;
+	margin-top:0;
 	text-align:center;
 	font:700 1.2rem Caveat,cursive;
+	word-wrap:break-word;
+	overflow-wrap:break-word;
 }
 
 .polaroid.small{width:min(100%,250px)}
+.polaroid.medium{width:min(100%,280px)}
 .polaroid.large{width:min(100%,320px)}
 .tilt-left{transform:rotate(-4deg)}
 .tilt-right{transform:rotate(4deg)}
@@ -234,6 +291,15 @@ body{
 	width:100%;
 	aspect-ratio:4 / 3;
 	border:1px solid rgba(0,0,0,.08);
+}
+
+.photo-image{
+	width:100%;
+	aspect-ratio:4 / 3;
+	object-fit:cover;
+	border-radius:4px;
+	display:block;
+	margin-bottom:.4rem;
 }
 
 .sunrise{background:linear-gradient(170deg,#ecb071,#d66f55,#41526f)}
@@ -247,7 +313,8 @@ body{
 }
 
 .journal{
-	max-height:100%;
+	flex:1;
+	min-height:0;
 	overflow:auto;
 	padding-right:.4rem;
 	scrollbar-width:thin;

@@ -12,6 +12,15 @@
 		gap:.9rem;
 	}
 
+	.page-left,
+	.page-right{flex:1;overflow:auto}
+
+	.journal{flex:1;min-height:0}
+
+	.polaroid{width:min(100%,280px)}
+	.polaroid.small{width:min(100%,240px)}
+	.polaroid.medium{width:min(100%,250px);margin-bottom:.7rem}
+
 	.journal p,
 	.letter p{font-size:1.2rem}
 }
@@ -31,18 +40,33 @@
 		overflow:auto;
 		-webkit-overflow-scrolling:touch;
 		align-content:start;
+		display:grid;
 	}
 
 	.page-left,
 	.page-right{
-		overflow:visible;
+		overflow:auto;
 		height:auto;
+		flex:none;
+		-webkit-overflow-scrolling:touch;
 	}
 
-	.journal{max-height:none;overflow:visible;padding-right:0}
+	.journal{flex:none;max-height:none;overflow:auto;padding-right:.4rem;-webkit-overflow-scrolling:touch}
 
 	.page-left,
 	.page-right{padding:.75rem}
+
+	.doodles{gap:1rem;padding:.75rem}
+
+	.doodle-heart{font-size:2.8rem}
+	.doodle-heart-small{font-size:1.4rem}
+	.doodle-text{font-size:1.6rem}
+	.doodle-text-small{font-size:1.2rem}
+	.doodle-star{font-size:1.2rem}
+
+	.polaroid{width:min(100%,240px)}
+	.polaroid.small{width:min(100%,210px);margin-bottom:.6rem}
+	.polaroid.medium{width:min(100%,230px);margin-bottom:.6rem}
 
 	.cover h1{font-size:clamp(1.8rem,9vw,3rem)}
 	.cover-line{font-size:1.2rem}
@@ -76,21 +100,40 @@
 		inset:.45rem .45rem 4.8rem;
 		padding:.62rem;
 		overscroll-behavior:contain;
+		gap:.6rem;
+		grid-template-columns:1fr;
+		overflow:auto;
+		-webkit-overflow-scrolling:touch;
+		align-content:start;
+		display:grid;
 	}
 
-	.journal{max-height:none;overflow:visible}
-
 	.page-left,
-	.page-right{overflow:visible}
+	.page-right{overflow:auto;padding:.6rem;flex:none;height:auto;-webkit-overflow-scrolling:touch;max-height:45vh}
+
+	.journal{flex:none;max-height:none;overflow:auto;padding-right:.3rem;-webkit-overflow-scrolling:touch}
 
 	.postcard,
 	.ticket,
 	.cafe-bill,
-	.boarding-note{font-size:.82rem}
+	.boarding-note{font-size:.82rem;margin-top:.3rem;margin-bottom:.6rem;padding:.6rem}
 
-	.journal h2{font-size:1.5rem}
+	.doodles{gap:.8rem;padding:.6rem}
+
+	.doodle-heart{font-size:2.2rem}
+	.doodle-heart-small{font-size:1.1rem}
+	.doodle-text{font-size:1.3rem}
+	.doodle-text-small{font-size:1rem}
+	.doodle-star{font-size:1rem}
+
+	.journal h2{font-size:1.5rem;margin-bottom:.6rem}
 	.journal p,
-	.letter p{font-size:1.08rem;line-height:1.45}
+	.letter p{font-size:1.08rem;line-height:1.45;margin-top:.6rem}
+
+	.polaroid{width:min(100%,200px);padding:.6rem .6rem 1.4rem;margin:0 auto .8rem}
+	.polaroid.small{width:min(100%,180px)}
+	.polaroid.medium{width:min(100%,190px);margin-bottom:.6rem}
+	.polaroid figcaption{font-size:1rem;margin-top:0}
 
 	.music-btn{
 		right:.55rem;
@@ -98,6 +141,38 @@
 		padding:.58rem .82rem;
 		font-size:.76rem;
 	}
+}
+
+@media (max-width:360px){
+	.page-sheet{
+		inset:.35rem .35rem 4.5rem;
+		padding:.5rem;
+		gap:.5rem;
+	}
+
+	.page-left,
+	.page-right{padding:.5rem}
+
+	.postcard,
+	.ticket,
+	.cafe-bill,
+	.boarding-note{font-size:.78rem;padding:.5rem;margin-top:.25rem;margin-bottom:.5rem}
+
+	.doodles{gap:.6rem;padding:.5rem}
+
+	.doodle-heart{font-size:1.8rem}
+	.doodle-heart-small{font-size:.9rem}
+	.doodle-text{font-size:1.1rem}
+	.doodle-text-small{font-size:.85rem}
+	.doodle-star{font-size:.8rem}
+
+	.journal h2{font-size:1.3rem;margin-bottom:.5rem}
+	.journal p,
+	.letter p{font-size:1rem;line-height:1.4;margin-top:.5rem}
+
+	.polaroid{width:min(100%,170px);padding:.5rem .5rem 1.2rem;margin:0 auto .6rem}
+	.polaroid.small{width:min(100%,150px)}
+	.polaroid.medium{width:min(100%,160px);margin-bottom:.5rem}
 }
 
 @media (min-width:1280px){
