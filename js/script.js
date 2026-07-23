@@ -8,20 +8,15 @@ const nextBtn = document.getElementById('nextBtn');
 const pageIndicator = document.getElementById('pageIndicator');
 const envelope = document.getElementById('envelope');
 const letter = document.getElementById('letter');
-const musicBtn = document.getElementById('musicBtn');
 const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const useLiteMotion = isTouchDevice || isIOS;
 
 let currentPage = 0;
-let audioState = {
+let rustleAudio = {
 	started: false,
-	isPlaying: false,
 	ctx: null,
-	gain: null,
 	fxGain: null,
-	oscA: null,
-	oscB: null,
 	rustleBuffer: null
 };
 
@@ -156,32 +151,16 @@ function handleMouseLight(event) {
 	desk.style.setProperty('--shadow-y', `${(16 + shiftY).toFixed(1)}px`);
 }
 
-function initAudio() {
-	if (audioState.started) return;
+function initRustleAudio() {
+	if (rustleAudio.started) return;
 
 	const AudioContext = window.AudioContext || window.webkitAudioContext;
 	if (!AudioContext) return;
 
 	const ctx = new AudioContext();
-	const gain = ctx.createGain();
 	const fxGain = ctx.createGain();
-	gain.gain.value = 0;
 	fxGain.gain.value = 0.2;
-	gain.connect(ctx.destination);
 	fxGain.connect(ctx.destination);
-
-	const oscA = ctx.createOscillator();
-	oscA.type = 'sine';
-	oscA.frequency.value = 220;
-
-	const oscB = ctx.createOscillator();
-	oscB.type = 'triangle';
-	oscB.frequency.value = 329.63;
-
-	oscA.connect(gain);
-	oscB.connect(gain);
-	oscA.start();
-	oscB.start();
 
 	const noiseLength = Math.floor(ctx.sampleRate * 0.55);
 	const rustleBuffer = ctx.createBuffer(1, noiseLength, ctx.sampleRate);
@@ -192,22 +171,23 @@ function initAudio() {
 		data[i] = white * envelope;
 	}
 
-	audioState = {
+	rustleAudio = {
 		started: true,
-		isPlaying: false,
 		ctx,
-		gain,
 		fxGain,
-		oscA,
-		oscB,
 		rustleBuffer
 	};
 }
 
 function playRustle(duration = 0.32) {
-	if (!audioState.started || !audioState.ctx || !audioState.rustleBuffer) return;
+	initRustleAudio();
+	if (!rustleAudio.started || !rustleAudio.ctx || !rustleAudio.rustleBuffer) return;
 
-	const ctx = audioState.ctx;
+	if (rustleAudio.ctx.state === 'suspended') {
+		rustleAudio.ctx.resume();
+	}
+
+	const ctx = rustleAudio.ctx;
 	const source = ctx.createBufferSource();
 	const filter = ctx.createBiquadFilter();
 	const env = ctx.createGain();
@@ -216,7 +196,7 @@ function playRustle(duration = 0.32) {
 	const randomPeak = 0.11 + Math.random() * 0.08;
 	const randomDuration = duration * (0.9 + Math.random() * 0.25);
 
-	source.buffer = audioState.rustleBuffer;
+	source.buffer = rustleAudio.rustleBuffer;
 	source.playbackRate.value = randomRate;
 	filter.type = 'highpass';
 	filter.frequency.value = randomCutoff;
@@ -224,7 +204,7 @@ function playRustle(duration = 0.32) {
 
 	source.connect(filter);
 	filter.connect(env);
-	env.connect(audioState.fxGain);
+	env.connect(rustleAudio.fxGain);
 
 	const now = ctx.currentTime;
 	env.gain.cancelScheduledValues(now);
@@ -235,33 +215,8 @@ function playRustle(duration = 0.32) {
 	source.stop(now + randomDuration + 0.05);
 }
 
-function toggleMusic() {
-	initAudio();
-	if (!audioState.started) return;
-
-	if (audioState.ctx.state === 'suspended') {
-		audioState.ctx.resume();
-	}
-
-	const now = audioState.ctx.currentTime;
-	audioState.gain.gain.cancelScheduledValues(now);
-
-	if (audioState.isPlaying) {
-		audioState.gain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
-		audioState.isPlaying = false;
-		musicBtn.textContent = '♪ Play Music';
-	} else {
-		audioState.gain.gain.linearRampToValueAtTime(0.055, now + 0.65);
-		audioState.isPlaying = true;
-		musicBtn.textContent = '♪ Pause Music';
-	}
-}
-
 openBtn.addEventListener('click', () => {
 	openBook();
-	if (!audioState.started) {
-		toggleMusic();
-	}
 });
 
 nextBtn.addEventListener('click', gotoNextPage);
@@ -280,6 +235,5 @@ envelope.addEventListener('keydown', (event) => {
 });
 
 desk.addEventListener('mousemove', handleMouseLight);
-musicBtn.addEventListener('click', toggleMusic);
 
 updatePageUI();

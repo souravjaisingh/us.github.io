@@ -335,8 +335,7 @@ body{
 
 .next-btn,
 .primary-btn,
-.secondary-btn,
-.music-btn{
+.secondary-btn{
 	border:none;
 	cursor:pointer;
 	border-radius:999px;
@@ -363,8 +362,7 @@ body{
 
 .primary-btn:hover,
 .secondary-btn:hover,
-.next-btn:hover,
-.music-btn:hover{transform:translateY(-2px)}
+.next-btn:hover{transform:translateY(-2px)}
 
 .book-controls{
 	position:absolute;
@@ -385,33 +383,16 @@ body{
 	letter-spacing:.05em;
 }
 
-.music-btn{
-	position:fixed;
-	right:1rem;
-	bottom:1rem;
-	z-index:12;
-	background:#f8ebce;
-	color:#51331f;
-	padding:.72rem 1.1rem;
-	min-width:9.2rem;
-	text-align:center;
-	box-shadow:0 12px 22px rgba(27,15,7,.28);
-	font:700 .88rem "Special Elite",serif;
-	letter-spacing:.03em;
-}
-
 body.touch-device .primary-btn,
 body.touch-device .secondary-btn,
-body.touch-device .next-btn,
-body.touch-device .music-btn{
+body.touch-device .next-btn{
 	transition:background .2s ease,color .2s ease,box-shadow .2s ease,opacity .2s ease;
 }
 
 @media (hover:none), (pointer:coarse){
 	.primary-btn:hover,
 	.secondary-btn:hover,
-	.next-btn:hover,
-	.music-btn:hover{transform:none}
+	.next-btn:hover{transform:none}
 }
 
 .page-letter .envelope-side,
